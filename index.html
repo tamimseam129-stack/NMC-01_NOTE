@@ -122,6 +122,7 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 </div>
 
 <a class="whatsapp" href="https://wa.me/8801XXXXXXXXX" target="_blank">💬</a>
+<audio id="voiceAudio" preload="auto"></audio>
 
 <script>
 gsap.fromTo("#introImg",{scale:1.5},{scale:1,duration:4});
@@ -147,10 +148,11 @@ function goHome(){["bio","physio","anatomy"].forEach(p=>document.getElementById(
 function searchChapter(){let q=document.getElementById("search").value.toLowerCase();if(q==""){goHome();return}document.getElementById("home").style.display="none";["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="block");document.querySelectorAll(".topic").forEach(t=>{t.style.display=t.innerText.toLowerCase().includes(q)?"flex":"none"})}
 function shareApp(){if(navigator.share){navigator.share({title:"NMC 1st BATCH NOTE",url:location.href})}else{navigator.clipboard.writeText(location.href);alert("Link copy hoise!")}}
 function playSound(){
-speechSynthesis.cancel();
-let voice=new SpeechSynthesisUtterance("Ay por-tay bos! Ay por-tay bos!");
-voice.lang="en-US";voice.rate=.75;voice.pitch=1;voice.volume=1;
-speechSynthesis.speak(voice);
+let text=encodeURIComponent("এই পড়তে বস! এই পড়তে বস!");
+let audio=document.getElementById("voiceAudio");
+audio.src="https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q="+text;
+audio.volume=1;
+audio.play().catch(()=>alert("Volume bariye abar click koro bro"));
 }
 let c=document.getElementById("particles"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
 let p=[...Array(90)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,s:.5+Math.random()*1.5,r:1+Math.random()*2}));
