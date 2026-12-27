@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NMC 1st BATCH NOTE</title>
 <meta name="theme-color" content="#0a0a0f">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;margin:0;padding:20px;background:#0a0a0f;color:#fff;overflow-x:hidden}
@@ -12,9 +13,13 @@ body.light .card,body.light .topic{background:#fff;color:#111}
 #particles{position:fixed;inset:0;z-index:-1}
 #intro{position:fixed;inset:0;background:#000;z-index:99}
 #intro video{width:100%;height:100%;object-fit:contain;background:#000;display:none}
-#enterScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url("IMG_5398.png");background-size:cover;background-position:center}
-#enterBtn{font-size:28px;padding:18px 45px;border-radius:50px;box-shadow:0 0 35px #f97316;animation:pulse 1s infinite alternate}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+#enterScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.7)),url("IMG_5398.png");background-size:cover;background-position:center;padding:20px}
+.title09{font-family:'Baloo Da 2',cursive;font-size:48px;font-weight:800;color:#fff;text-shadow:0 0 20px #f97316,0 0 35px #dc2626,3px 3px 0 #000;margin:0;animation:glow 1s infinite alternate}
+@keyframes glow{from{transform:scale(1)}to{transform:scale(1.05)}}
+.subTitle{font-weight:bold;letter-spacing:3px;text-shadow:0 0 10px #000;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:30px;border:1px solid #f97316}
+#enterBtn{font-family:'Pacifico',cursive;font-size:34px;padding:14px 55px 20px;border-radius:60px;color:#fff;background:linear-gradient(45deg,#dc2626,#f97316,#facc15);box-shadow:0 0 35px #f97316,0 8px 0 #7f1d1d;border:3px solid #fff;animation:pulse 1s infinite alternate;cursor:pointer}
+@keyframes pulse{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
+#skipBtn{position:absolute;bottom:25px;right:20px;z-index:100;background:rgba(0,0,0,.7);border:2px solid #fff;border-radius:30px;padding:12px 22px;display:none}
 .logo{text-align:center}
 .navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
 .anchor{font-size:70px;line-height:1}
@@ -53,10 +58,11 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div id="intro">
 <video id="introVideo" src="3ef94b0f-ebef-485f-9613-3fc7a6526bb7.mp4" playsinline preload="auto"></video>
 <div id="enterScreen">
-<h2 style="font-size:42px;text-shadow:0 0 25px #f97316,0 0 10px #000">Calculas 09</h2>
-<p style="font-weight:bold;text-shadow:0 0 10px #000">NMC 1st BATCH NOTE</p>
-<button id="enterBtn" onclick="startIntro()">▶️ ENTER</button>
+<h2 class="title09">অরণ্যক - ০১⚓️🩺</h2>
+<p class="subTitle">NMC 1st BATCH NOTE</p>
+<button id="enterBtn" onclick="startIntro()">Enter</button>
 </div>
+<button id="skipBtn" onclick="hideIntro()">Skip ⏭️</button>
 </div>
 <div class="logo">
 <div class="navy">NAVY</div>
@@ -147,6 +153,7 @@ let introVideo=document.getElementById("introVideo");
 function startIntro(){
 document.getElementById("enterScreen").style.display="none";
 introVideo.style.display="block";
+document.getElementById("skipBtn").style.display="block";
 introVideo.muted=false;
 introVideo.volume=1;
 introVideo.currentTime=0;
