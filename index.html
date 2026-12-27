@@ -12,7 +12,7 @@ body.light .card,body.light .topic{background:#fff;color:#111}
 #particles{position:fixed;inset:0;z-index:-1}
 #intro{position:fixed;inset:0;background:#000;z-index:99}
 #intro video{width:100%;height:100%;object-fit:contain;background:#000;display:none}
-#enterScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#7f1d1d,#000);text-align:center}
+#enterScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url("IMG_5398.png");background-size:cover;background-position:center}
 #enterBtn{font-size:28px;padding:18px 45px;border-radius:50px;box-shadow:0 0 35px #f97316;animation:pulse 1s infinite alternate}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 .logo{text-align:center}
@@ -49,73 +49,48 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 </style>
 </head>
 <body>
-
 <canvas id="particles"></canvas>
-
 <div id="intro">
 <video id="introVideo" src="3ef94b0f-ebef-485f-9613-3fc7a6526bb7.mp4" playsinline preload="auto"></video>
 <div id="enterScreen">
-<div style="font-size:70px">⚽</div>
-<h2 style="font-size:36px;text-shadow:0 0 25px red">👑 CAPTAIN MODE</h2>
-<p>NMC 1st BATCH NOTE</p>
+<h2 style="font-size:42px;text-shadow:0 0 25px #f97316,0 0 10px #000">Calculas 09</h2>
+<p style="font-weight:bold;text-shadow:0 0 10px #000">NMC 1st BATCH NOTE</p>
 <button id="enterBtn" onclick="startIntro()">▶️ ENTER</button>
 </div>
 </div>
-
 <div class="logo">
 <div class="navy">NAVY</div>
 <div class="anchor">⚕️⚓</div>
 <div class="nmcc">NMCC '01</div>
 </div>
-
 <img class="captain" src="https://i.ibb.co.com/s9HJ353f/bcc7afcd-69bb-4ccc-ac38-56ff9ae312e9.jpg">
 <h1>NMC 1st BATCH NOTE</h1>
 <div class="notice">🔔 NOTICE: Kalke Enzyme class, sobai note niye ashba!</div>
 <input id="search" placeholder="✨🔍 Chapter khujo... jemon Enzyme" onkeyup="searchChapter()">
-
 <div class="btns">
 <button class="share" onclick="shareApp()">📤 Share</button>
 <button onclick="document.body.classList.toggle('light')">🌙 Light/Dark</button>
 <button onclick="playSound()">📢 Ei Porte Bos!</button>
 </div>
-
-<div class="progressBox">
-<div id="progress">0%</div>
-</div>
+<div class="progressBox"><div id="progress">0%</div></div>
 <p style="text-align:center">📊 Pora sesh progress</p>
-
 <div id="home">
 <div class="card bioCard" onclick="openPage('bio')">
 <img src="https://i.pinimg.com/736x/d5/8b/a5/d58ba528b631df82091782fe060d95cc.jpg">
-<div class="info">
-<h2>🧪 Biochemistry</h2>
-<div class="runner">🏃‍♂️🧪🪑</div>
-<p>Dour diye eshe boshe porlo!</p>
+<div class="info"><h2>🧪 Biochemistry</h2><div class="runner">🏃‍♂️🧪🪑</div><p>Dour diye eshe boshe porlo!</p></div>
 </div>
-</div>
-
 <div class="card physioCard" onclick="openPage('physio')">
 <div class="split">
 <img src="https://www.lincare.com/-/media/Project/Lincare/Images/Conditions/Lungs-Illustration.jpg?h=360&iar=0&w=480&hash=E3AAB2B0F747068C917C2318646A0C47">
 <img src="https://i2.wp.com/www.minervaimaging.com/wp-content/uploads/2017/12/cardiovascular.jpg">
 </div>
-<div class="info">
-<h2>🫀 Physiology</h2>
-<div class="runner">🏃‍♂️🫁🪑</div>
-<p>Dour diye eshe boshe porlo!</p>
+<div class="info"><h2>🫀 Physiology</h2><div class="runner">🏃‍♂️🫁🪑</div><p>Dour diye eshe boshe porlo!</p></div>
 </div>
-</div>
-
 <div class="card anatomyCard" onclick="openPage('anatomy')">
 <img src="https://images.fineartamerica.com/images-medium-large-5/461-human-skeleton-pixologicstudioscience-photo-library.jpg">
-<div class="info">
-<h2>🦴 Anatomy</h2>
-<div class="runner">💀🦴🪑</div>
-<p>Skeleton dour diye eshe boshe porlo!</p>
+<div class="info"><h2>🦴 Anatomy</h2><div class="runner">💀🦴🪑</div><p>Skeleton dour diye eshe boshe porlo!</p></div>
 </div>
 </div>
-</div>
-
 <div id="bio" class="page">
 <button onclick="goHome()">← Back</button>
 <h1>🧪 Biochemistry</h1>
@@ -135,7 +110,6 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="topic"><b>Nutrition</b><a href="LINK">📄 PDF</a></div>
 <div class="topic"><b>Clinical Biochemistry</b><a href="LINK">📄 PDF</a></div>
 </div>
-
 <div id="physio" class="page">
 <button onclick="goHome()">← Back</button>
 <h1>🫀 Physiology</h1>
@@ -151,7 +125,6 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="topic"><b>Special Senses</b><a href="LINK">📄 PDF</a></div>
 <div class="topic"><b>Muscle Physiology</b><a href="LINK">📄 PDF</a></div>
 </div>
-
 <div id="anatomy" class="page">
 <button onclick="goHome()">← Back</button>
 <h1>🦴 Anatomy</h1>
@@ -168,9 +141,7 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="topic"><b>Embryology</b><a href="LINK">📄 PDF</a></div>
 <div class="topic"><b>Genetics</b><a href="LINK">📄 PDF</a></div>
 </div>
-
 <video id="voiceVideo" src="watermarked_video.mov" preload="auto" playsinline style="display:none"></video>
-
 <script>
 let introVideo=document.getElementById("introVideo");
 function startIntro(){
@@ -186,7 +157,6 @@ introVideo.pause();
 document.getElementById("intro").style.display="none";
 }
 introVideo.onended=hideIntro;
-
 document.querySelectorAll(".topic").forEach(t=>{
 let name=t.querySelector("b").innerText;
 let star=document.createElement("button");
@@ -207,7 +177,6 @@ updateProgress();
 t.prepend(check);
 t.append(star);
 });
-
 function updateProgress(){
 let all=document.querySelectorAll(".topic input[type=checkbox]");
 let done=[...all].filter(c=>c.checked).length;
@@ -217,7 +186,6 @@ bar.style.width=percent+"%";
 bar.innerText=percent+"% ("+done+"/"+all.length+")";
 }
 updateProgress();
-
 function openPage(id){
 document.getElementById("home").style.display="none";
 ["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
@@ -253,7 +221,6 @@ video.volume=1;
 video.muted=false;
 video.play().catch(()=>alert("Volume bariye abar click koro bro"));
 }
-
 let c=document.getElementById("particles"),x=c.getContext("2d");
 c.width=innerWidth;
 c.height=innerHeight;
@@ -270,6 +237,5 @@ if(o.y<0)o.y=c.height;
 });
 },30);
 </script>
-
 </body>
 </html>
