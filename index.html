@@ -54,7 +54,7 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="btns">
 <button class="share" onclick="shareApp()">📤 Share</button>
 <button onclick="document.body.classList.toggle('light')">🌙 Light/Dark</button>
-<button onclick="playSound()">🎵 Intro Sound</button>
+<button onclick="playSound()">📢 এই পড়তে বস!</button>
 </div>
 <div class="progressBox"><div id="progress">0%</div></div>
 <p style="text-align:center">📊 Pora sesh progress</p>
@@ -146,7 +146,12 @@ function openPage(id){document.getElementById("home").style.display="none";["bio
 function goHome(){["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");document.getElementById("home").style.display="block";document.querySelectorAll(".topic").forEach(t=>t.style.display="flex")}
 function searchChapter(){let q=document.getElementById("search").value.toLowerCase();if(q==""){goHome();return}document.getElementById("home").style.display="none";["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="block");document.querySelectorAll(".topic").forEach(t=>{t.style.display=t.innerText.toLowerCase().includes(q)?"flex":"none"})}
 function shareApp(){if(navigator.share){navigator.share({title:"NMC 1st BATCH NOTE",url:location.href})}else{navigator.clipboard.writeText(location.href);alert("Link copy hoise!")}}
-function playSound(){let ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>o.stop(),700)}
+function playSound(){
+speechSynthesis.cancel();
+let voice=new SpeechSynthesisUtterance("এই পড়তে বস! এই পড়তে বস!");
+voice.lang="bn-BD";voice.rate=.85;voice.pitch=1.1;voice.volume=1;
+speechSynthesis.speak(voice);
+}
 let c=document.getElementById("particles"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
 let p=[...Array(90)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,s:.5+Math.random()*1.5,r:1+Math.random()*2}));
 setInterval(()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle="#f97316";p.forEach(o=>{x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill();o.y-=o.s;if(o.y<0)o.y=c.height})},30);
