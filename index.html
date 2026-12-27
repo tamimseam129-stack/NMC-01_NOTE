@@ -53,6 +53,9 @@ h1{text-align:center;color:#f97316;font-size:34px}
 .bioCard{border:3px solid #22c55e;box-shadow:0 0 25px #22c55e}
 .physioCard{border:3px solid #38bdf8;box-shadow:0 0 25px #38bdf8}
 .anatomyCard{border:3px solid #ef4444;box-shadow:0 0 25px #ef4444}
+.extraCard{border:3px solid #facc15;box-shadow:0 0 25px #facc15}
+.youtubeCard{border:3px solid #ff0000;box-shadow:0 0 25px #ff0000}
+.telegramCard{border:3px solid #229ed9;box-shadow:0 0 25px #229ed9}
 .runner{font-size:52px;display:inline-block;animation:runSit 3s ease-in-out infinite}
 @keyframes runSit{0%{transform:translateX(-260px) rotate(-8deg)}35%{transform:translateX(0) translateY(-18px)}45%{transform:translateX(0) translateY(12px) scaleY(.82)}55%,80%{transform:translateX(0) translateY(8px)}100%{transform:translateX(260px) rotate(8deg)}}
 .banner{width:100%;max-width:700px;height:250px;object-fit:cover;border-radius:20px;display:block;margin:auto}
@@ -120,6 +123,30 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <p>Skeleton dour diye eshe boshe porlo!</p>
 </div>
 </div>
+<div class="card extraCard" onclick="openPage('extra')">
+<img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900">
+<div class="info">
+<h2>📚 Extra Notes</h2>
+<div class="runner">🏃‍♂️📚🪑</div>
+<p>Dour diye eshe boshe porlo!</p>
+</div>
+</div>
+<div class="card youtubeCard" onclick="openPage('youtube')">
+<img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900">
+<div class="info">
+<h2>▶️ YouTube Videos</h2>
+<div class="runner">🏃‍♂️▶️🪑</div>
+<p>Dour diye eshe boshe porlo!</p>
+</div>
+</div>
+<div class="card telegramCard" onclick="openPage('telegram')">
+<img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=900">
+<div class="info">
+<h2>✈️ Telegram Important MBBS Videos</h2>
+<div class="runner">🏃‍♂️✈️🪑</div>
+<p>Dour diye eshe boshe porlo!</p>
+</div>
+</div>
 </div>
 <div id="bio" class="page">
 <button onclick="goHome()">← Back</button>
@@ -171,6 +198,36 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="topic"><b>Embryology</b><a href="LINK">📄 PDF</a></div>
 <div class="topic"><b>Genetics</b><a href="LINK">📄 PDF</a></div>
 </div>
+<div id="extra" class="page">
+<button onclick="goHome()">← Back</button>
+<h1>📚 Extra Notes</h1>
+<img class="banner" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900">
+<div class="topic"><b>Extra Note 1</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Extra Note 2</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Extra Note 3</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Extra Note 4</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Extra Note 5</b><a href="LINK">📄 PDF</a></div>
+</div>
+<div id="youtube" class="page">
+<button onclick="goHome()">← Back</button>
+<h1>▶️ YouTube Videos</h1>
+<img class="banner" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900">
+<div class="topic"><b>YouTube Video 1</b><a href="LINK">▶️ Watch</a></div>
+<div class="topic"><b>YouTube Video 2</b><a href="LINK">▶️ Watch</a></div>
+<div class="topic"><b>YouTube Video 3</b><a href="LINK">▶️ Watch</a></div>
+<div class="topic"><b>YouTube Video 4</b><a href="LINK">▶️ Watch</a></div>
+<div class="topic"><b>YouTube Video 5</b><a href="LINK">▶️ Watch</a></div>
+</div>
+<div id="telegram" class="page">
+<button onclick="goHome()">← Back</button>
+<h1>✈️ Telegram Important MBBS Videos</h1>
+<img class="banner" src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=900">
+<div class="topic"><b>Telegram Video 1</b><a href="LINK">✈️ Watch</a></div>
+<div class="topic"><b>Telegram Video 2</b><a href="LINK">✈️ Watch</a></div>
+<div class="topic"><b>Telegram Video 3</b><a href="LINK">✈️ Watch</a></div>
+<div class="topic"><b>Telegram Video 4</b><a href="LINK">✈️ Watch</a></div>
+<div class="topic"><b>Telegram Video 5</b><a href="LINK">✈️ Watch</a></div>
+</div>
 <video id="voiceVideo" src="watermarked_video.mov" preload="auto" playsinline style="display:none"></video>
 <script>
 let introVideo=document.getElementById("introVideo");
@@ -219,12 +276,12 @@ bar.innerText=percent+"% ("+done+"/"+all.length+")";
 updateProgress();
 function openPage(id){
 document.getElementById("home").style.display="none";
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
+["bio","physio","anatomy","extra","youtube","telegram"].forEach(p=>document.getElementById(p).style.display="none");
 document.getElementById(id).style.display="block";
 window.scrollTo(0,0);
 }
 function goHome(){
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
+["bio","physio","anatomy","extra","youtube","telegram"].forEach(p=>document.getElementById(p).style.display="none");
 document.getElementById("home").style.display="block";
 document.querySelectorAll(".topic").forEach(t=>t.style.display="flex");
 }
@@ -232,7 +289,7 @@ function searchChapter(){
 let q=document.getElementById("search").value.toLowerCase();
 if(q==""){goHome();return}
 document.getElementById("home").style.display="none";
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="block");
+["bio","physio","anatomy","extra","youtube","telegram"].forEach(p=>document.getElementById(p).style.display="block");
 document.querySelectorAll(".topic").forEach(t=>{
 t.style.display=t.innerText.toLowerCase().includes(q)?"flex":"none";
 });
