@@ -11,11 +11,10 @@ body.light{background:#f3f4f6;color:#111}
 body.light .card,body.light .topic{background:#fff;color:#111}
 #particles{position:fixed;inset:0;z-index:-1}
 #intro{position:fixed;inset:0;background:#000;z-index:99}
-#intro video{width:100%;height:100%;object-fit:cover;display:none}
+#intro video{width:100%;height:100%;object-fit:contain;background:#000;display:none}
 #enterScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#7f1d1d,#000);text-align:center}
 #enterBtn{font-size:28px;padding:18px 45px;border-radius:50px;box-shadow:0 0 35px #f97316;animation:pulse 1s infinite alternate}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
-#skipBtn{position:absolute;bottom:20px;right:20px;z-index:100;background:#374151;display:none}
 .logo{text-align:center}
 .navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
 .anchor{font-size:70px;line-height:1}
@@ -61,7 +60,6 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <p>NMC 1st BATCH NOTE</p>
 <button id="enterBtn" onclick="startIntro()">▶️ ENTER</button>
 </div>
-<button id="skipBtn" onclick="hideIntro()">Skip ⏭️</button>
 </div>
 
 <div class="logo">
@@ -178,7 +176,6 @@ let introVideo=document.getElementById("introVideo");
 function startIntro(){
 document.getElementById("enterScreen").style.display="none";
 introVideo.style.display="block";
-document.getElementById("skipBtn").style.display="block";
 introVideo.muted=false;
 introVideo.volume=1;
 introVideo.currentTime=0;
