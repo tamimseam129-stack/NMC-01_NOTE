@@ -2,22 +2,31 @@
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NMC 1st BATCH NOTE</title>
 <meta name="theme-color" content="#0a0a0f">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚓</text></svg>">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial;margin:0;padding:20px;background:#0a0a0f;color:#fff;overflow-x:hidden}
+body.light{background:#f3f4f6;color:#111}
+body.light .card,body.light .topic{background:#fff;color:#111}
 #particles{position:fixed;inset:0;z-index:-1}
 #intro{position:fixed;inset:0;background:#000;z-index:99}
 #intro img{width:100%;height:100%;object-fit:cover}
-.title{position:absolute;bottom:60px;width:100%;text-align:center;text-shadow:0 0 25px red}
+.title{position:absolute;bottom:60px;width:100%;text-align:center;text-shadow:0 0 25px red;color:#fff}
 .logo{text-align:center}.navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
-.anchor{font-size:80px;line-height:1}.nmcc{font-weight:bold;letter-spacing:3px;font-size:26px}
+.anchor{font-size:70px;line-height:1}.nmcc{font-weight:bold;letter-spacing:3px;font-size:26px}
+.captain{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #f97316;box-shadow:0 0 25px #f97316;display:block;margin:10px auto}
 h1{text-align:center;color:#f97316;font-size:34px}
-#search{width:100%;max-width:700px;display:block;margin:15px auto;padding:16px;font-size:18px;border-radius:15px;border:2px solid #f97316;background:#1f2937;color:#fff}
-.share{display:block;margin:10px auto;background:#22c55e;color:#fff;padding:14px 25px;border:0;border-radius:15px;font-size:18px;font-weight:bold}
+.notice{max-width:700px;margin:15px auto;background:linear-gradient(45deg,#dc2626,#f97316);padding:16px;border-radius:15px;text-align:center;font-weight:bold;font-size:18px}
+#search{width:100%;max-width:700px;display:block;margin:15px auto;padding:16px;font-size:18px;border-radius:15px;border:3px solid #facc15;background:#1f2937;color:#fff;outline:none;animation:shine 1.2s infinite alternate}
+@keyframes shine{
+from{box-shadow:0 0 8px #f97316,0 0 15px #facc15;border-color:#f97316}
+to{box-shadow:0 0 25px #facc15,0 0 45px #f97316,0 0 70px #dc2626;border-color:#fff}
+}
+.btns{text-align:center}.btns button{margin:5px}.share{background:#22c55e !important}
+.progressBox{max-width:700px;margin:15px auto;background:#374151;border-radius:20px;overflow:hidden}
+#progress{height:24px;width:0%;background:linear-gradient(45deg,#22c55e,#38bdf8);text-align:center;font-weight:bold;transition:.5s}
 .card{width:100%;max-width:700px;height:380px;background:#1f2937;margin:22px auto;border-radius:22px;overflow:hidden;cursor:pointer;filter:brightness(1.15)}
-.card img{width:100%;height:220px;object-fit:cover;display:block;filter:brightness(1.2) saturate(1.2)}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
 .split{display:flex;height:220px}.split img{width:50%;height:220px}
 .card .info{height:160px;padding:10px 20px;text-align:center;overflow:hidden}
 .card h2{font-size:32px;margin:5px 0}
@@ -27,9 +36,11 @@ h1{text-align:center;color:#f97316;font-size:34px}
 .runner{font-size:52px;display:inline-block;animation:runSit 3s ease-in-out infinite}
 @keyframes runSit{0%{transform:translateX(-260px) rotate(-8deg)}35%{transform:translateX(0) translateY(-18px)}45%{transform:translateX(0) translateY(12px) scaleY(.82)}55%,80%{transform:translateX(0) translateY(8px)}100%{transform:translateX(260px) rotate(8deg)}}
 .banner{width:100%;max-width:700px;height:250px;object-fit:cover;border-radius:20px;display:block;margin:auto}
-.topic{display:flex;justify-content:space-between;align-items:center;background:#1f2937;padding:16px;margin:10px auto;max-width:700px;border-radius:15px}
-a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10px 18px;border:0;border-radius:10px;text-decoration:none;font-weight:bold}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1f2937;padding:16px;margin:10px auto;max-width:700px;border-radius:15px}
+.topic b{flex:1}.star{font-size:24px;cursor:pointer;background:none;border:0}
+a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10px 16px;border:0;border-radius:10px;text-decoration:none;font-weight:bold}
 .page{display:none}
+.whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;font-size:30px;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:50;box-shadow:0 0 20px #25D366}
 </style></head><body>
 
 <canvas id="particles"></canvas>
@@ -39,22 +50,28 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 </div>
 
 <div class="logo"><div class="navy">NAVY</div><div class="anchor">⚕️⚓</div><div class="nmcc">NMCC '01</div></div>
+<img class="captain" src="https://i.ibb.co.com/s9HJ353f/bcc7afcd-69bb-4ccc-ac38-56ff9ae312e9.jpg">
 <h1>NMC 1st BATCH NOTE</h1>
-<input id="search" placeholder="🔍 Chapter khujo... jemon Enzyme" onkeyup="searchChapter()">
-<button class="share" onclick="shareApp()">📤 Bondhuder Share Koro</button>
+<div class="notice">🔔 NOTICE: Kalke Enzyme class, sobai note niye ashba!</div>
+<input id="search" placeholder="✨🔍 Chapter khujo... jemon Enzyme" onkeyup="searchChapter()">
+<div class="btns">
+<button class="share" onclick="shareApp()">📤 Share</button>
+<button onclick="document.body.classList.toggle('light')">🌙 Light/Dark</button>
+<button onclick="playSound()">🎵 Intro Sound</button>
+</div>
+<div class="progressBox"><div id="progress">0%</div></div>
+<p style="text-align:center">📊 Pora sesh progress</p>
 
 <div id="home">
 <div class="card bioCard" onclick="openPage('bio')">
 <img src="https://i.pinimg.com/736x/d5/8b/a5/d58ba528b631df82091782fe060d95cc.jpg">
 <div class="info"><h2>🧪 Biochemistry</h2><div class="runner">🏃‍♂️🧪🪑</div><p>Dour diye eshe boshe porlo!</p></div></div>
-
 <div class="card physioCard" onclick="openPage('physio')">
 <div class="split">
 <img src="https://www.lincare.com/-/media/Project/Lincare/Images/Conditions/Lungs-Illustration.jpg?h=360&iar=0&w=480&hash=E3AAB2B0F747068C917C2318646A0C47">
 <img src="https://i2.wp.com/www.minervaimaging.com/wp-content/uploads/2017/12/cardiovascular.jpg">
 </div>
 <div class="info"><h2>🫀 Physiology</h2><div class="runner">🏃‍♂️🫁🪑</div><p>Dour diye eshe boshe porlo!</p></div></div>
-
 <div class="card anatomyCard" onclick="openPage('anatomy')">
 <img src="https://images.fineartamerica.com/images-medium-large-5/461-human-skeleton-pixologicstudioscience-photo-library.jpg">
 <div class="info"><h2>🦴 Anatomy</h2><div class="runner">💀🦴🪑</div><p>Skeleton dour diye eshe boshe porlo!</p></div></div>
@@ -107,35 +124,34 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="topic"><b>Genetics</b><a href="LINK">📄 PDF</a></div>
 </div>
 
+<a class="whatsapp" href="https://wa.me/8801XXXXXXXXX" target="_blank">💬</a>
+
 <script>
 gsap.fromTo("#introImg",{scale:1.5},{scale:1,duration:4});
 setTimeout(()=>{document.getElementById("intro").style.display="none"},5000);
-function openPage(id){
-document.getElementById("home").style.display="none";
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
-document.getElementById(id).style.display="block";window.scrollTo(0,0);
-}
-function goHome(){
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
-document.getElementById("home").style.display="block";
-}
-function searchChapter(){
-let q=document.getElementById("search").value.toLowerCase();
-if(q==""){goHome();return}
-document.getElementById("home").style.display="none";
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="block");
 document.querySelectorAll(".topic").forEach(t=>{
-t.style.display=t.innerText.toLowerCase().includes(q)?"flex":"none";
+let name=t.querySelector("b").innerText;
+let star=document.createElement("button");star.className="star";
+star.innerText=localStorage.getItem("fav"+name)?"❤️":"🤍";
+star.onclick=()=>{let f=localStorage.getItem("fav"+name);f?localStorage.removeItem("fav"+name):localStorage.setItem("fav"+name,1);star.innerText=f?"🤍":"❤️"};
+let check=document.createElement("input");check.type="checkbox";check.checked=localStorage.getItem("done"+name);
+check.onchange=()=>{check.checked?localStorage.setItem("done"+name,1):localStorage.removeItem("done"+name);updateProgress()};
+t.prepend(check);t.append(star);
 });
+function updateProgress(){
+let all=document.querySelectorAll(".topic input[type=checkbox]");
+let done=[...all].filter(c=>c.checked).length;
+let percent=Math.round(done/all.length*100);
+let bar=document.getElementById("progress");bar.style.width=percent+"%";bar.innerText=percent+"% ("+done+"/"+all.length+")";
 }
-function shareApp(){
-if(navigator.share){navigator.share({title:"NMC 1st BATCH NOTE",url:location.href})}
-else{navigator.clipboard.writeText(location.href);alert("Link copy hoise!")}
-}
-let c=document.getElementById("particles"),x=c.getContext("2d");
-c.width=innerWidth;c.height=innerHeight;
+updateProgress();
+function openPage(id){document.getElementById("home").style.display="none";["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");document.getElementById(id).style.display="block";window.scrollTo(0,0)}
+function goHome(){["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");document.getElementById("home").style.display="block";document.querySelectorAll(".topic").forEach(t=>t.style.display="flex")}
+function searchChapter(){let q=document.getElementById("search").value.toLowerCase();if(q==""){goHome();return}document.getElementById("home").style.display="none";["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="block");document.querySelectorAll(".topic").forEach(t=>{t.style.display=t.innerText.toLowerCase().includes(q)?"flex":"none"})}
+function shareApp(){if(navigator.share){navigator.share({title:"NMC 1st BATCH NOTE",url:location.href})}else{navigator.clipboard.writeText(location.href);alert("Link copy hoise!")}}
+function playSound(){let ctx=new AudioContext(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);o.start();setTimeout(()=>o.stop(),700)}
+let c=document.getElementById("particles"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
 let p=[...Array(90)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,s:.5+Math.random()*1.5,r:1+Math.random()*2}));
-setInterval(()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle="#f97316";
-p.forEach(o=>{x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill();o.y-=o.s;if(o.y<0)o.y=c.height})},30);
+setInterval(()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle="#f97316";p.forEach(o=>{x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill();o.y-=o.s;if(o.y<0)o.y=c.height})},30);
 </script>
 </body></html>
