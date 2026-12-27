@@ -13,18 +13,20 @@ body.light .card,body.light .topic{background:#fff;color:#111}
 #particles{position:fixed;inset:0;z-index:-1}
 #intro{position:fixed;inset:0;background:#000;z-index:99}
 #intro video{width:100%;height:100%;object-fit:contain;background:#000;display:none}
-#enterScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.7)),url("IMG_5398.png");background-size:cover;background-position:center;padding:20px}
-.title09{font-family:'Baloo Da 2',cursive;font-size:48px;font-weight:800;color:#fff;text-shadow:0 0 20px #f97316,0 0 35px #dc2626,3px 3px 0 #000;margin:0;animation:glow 1s infinite alternate}
+#enterScreen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.7)),url("IMG_5398.png");background-size:cover;background-position:center;padding:20px;perspective:900px}
+.dragon3d{width:190px;height:190px;border-radius:50%;object-fit:contain;background:#000;border:4px solid #facc15;box-shadow:0 0 40px #f97316,0 0 80px #dc2626;animation:dragonFloat 3s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes dragonFloat{0%{transform:translateY(0) rotateY(-18deg) rotateX(8deg) scale(1)}50%{transform:translateY(-22px) rotateY(18deg) rotateX(-8deg) scale(1.07)}100%{transform:translateY(0) rotateY(-18deg) rotateX(8deg) scale(1)}}
+.title09{font-family:'Baloo Da 2',cursive;font-size:48px;font-weight:800;color:#fff;text-shadow:0 0 20px #f97316,0 0 35px #dc2626,3px 3px 0 #000;margin:10px 0 0;animation:glow 1s infinite alternate}
 @keyframes glow{from{transform:scale(1)}to{transform:scale(1.05)}}
 .subTitle{font-weight:bold;letter-spacing:3px;text-shadow:0 0 10px #000;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:30px;border:1px solid #f97316}
 #enterBtn{font-family:'Pacifico',cursive;font-size:34px;padding:14px 55px 20px;border-radius:60px;color:#fff;background:linear-gradient(45deg,#dc2626,#f97316,#facc15);box-shadow:0 0 35px #f97316,0 8px 0 #7f1d1d;border:3px solid #fff;animation:pulse 1s infinite alternate;cursor:pointer}
 @keyframes pulse{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
 #skipBtn{position:absolute;bottom:25px;right:20px;z-index:100;background:rgba(0,0,0,.7);border:2px solid #fff;border-radius:30px;padding:12px 22px;display:none}
-.logo{text-align:center}
+.logo{text-align:center;perspective:900px}
 .navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
 .anchor{font-size:70px;line-height:1}
 .nmcc{font-weight:bold;letter-spacing:3px;font-size:26px}
-.captain{width:180px;height:180px;border-radius:50%;object-fit:contain;background:#000;border:4px solid #f97316;box-shadow:0 0 30px #f97316;display:block;margin:10px auto}
+.captain{width:180px;height:180px;border-radius:50%;object-fit:contain;background:#000;border:4px solid #f97316;box-shadow:0 0 30px #f97316;display:block;margin:10px auto;animation:dragonFloat 3s ease-in-out infinite}
 h1{text-align:center;color:#f97316;font-size:34px}
 .notice{max-width:700px;min-height:58px;margin:15px auto;background:linear-gradient(45deg,#dc2626,#f97316);padding:16px;border-radius:15px;text-align:center;font-weight:bold;font-size:18px}
 #search{width:100%;max-width:700px;display:block;margin:15px auto;padding:16px;font-size:18px;border-radius:15px;border:3px solid #facc15;background:#1f2937;color:#fff;outline:none;animation:shine 1.2s infinite alternate}
@@ -58,6 +60,7 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div id="intro">
 <video id="introVideo" src="3ef94b0f-ebef-485f-9613-3fc7a6526bb7.mp4" playsinline preload="auto"></video>
 <div id="enterScreen">
+<img class="dragon3d" src="7da50a8d-1493-450e-a80b-bf1c075474ae.jpeg">
 <h2 class="title09">অরণ্যক - ০১⚓️🩺</h2>
 <p class="subTitle">NMC 1st BATCH NOTE</p>
 <button id="enterBtn" onclick="startIntro()">Enter</button>
@@ -141,108 +144,4 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="topic"><b>Thorax</b><a href="LINK">📄 PDF</a></div>
 <div class="topic"><b>Abdomen</b><a href="LINK">📄 PDF</a></div>
 <div class="topic"><b>Pelvis & Perineum</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Head & Neck</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Neuroanatomy</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Histology</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Embryology</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Genetics</b><a href="LINK">📄 PDF</a></div>
-</div>
-<video id="voiceVideo" src="watermarked_video.mov" preload="auto" playsinline style="display:none"></video>
-<script>
-let introVideo=document.getElementById("introVideo");
-function startIntro(){
-document.getElementById("enterScreen").style.display="none";
-introVideo.style.display="block";
-document.getElementById("skipBtn").style.display="block";
-introVideo.muted=false;
-introVideo.volume=1;
-introVideo.currentTime=0;
-introVideo.play();
-}
-function hideIntro(){
-introVideo.pause();
-document.getElementById("intro").style.display="none";
-}
-introVideo.onended=hideIntro;
-document.querySelectorAll(".topic").forEach(t=>{
-let name=t.querySelector("b").innerText;
-let star=document.createElement("button");
-star.className="star";
-star.innerText=localStorage.getItem("fav"+name)?"❤️":"🤍";
-star.onclick=()=>{
-let f=localStorage.getItem("fav"+name);
-f?localStorage.removeItem("fav"+name):localStorage.setItem("fav"+name,1);
-star.innerText=f?"🤍":"❤️";
-};
-let check=document.createElement("input");
-check.type="checkbox";
-check.checked=localStorage.getItem("done"+name);
-check.onchange=()=>{
-check.checked?localStorage.setItem("done"+name,1):localStorage.removeItem("done"+name);
-updateProgress();
-};
-t.prepend(check);
-t.append(star);
-});
-function updateProgress(){
-let all=document.querySelectorAll(".topic input[type=checkbox]");
-let done=[...all].filter(c=>c.checked).length;
-let percent=Math.round(done/all.length*100);
-let bar=document.getElementById("progress");
-bar.style.width=percent+"%";
-bar.innerText=percent+"% ("+done+"/"+all.length+")";
-}
-updateProgress();
-function openPage(id){
-document.getElementById("home").style.display="none";
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
-document.getElementById(id).style.display="block";
-window.scrollTo(0,0);
-}
-function goHome(){
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
-document.getElementById("home").style.display="block";
-document.querySelectorAll(".topic").forEach(t=>t.style.display="flex");
-}
-function searchChapter(){
-let q=document.getElementById("search").value.toLowerCase();
-if(q==""){goHome();return}
-document.getElementById("home").style.display="none";
-["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="block");
-document.querySelectorAll(".topic").forEach(t=>{
-t.style.display=t.innerText.toLowerCase().includes(q)?"flex":"none";
-});
-}
-function shareApp(){
-if(navigator.share){
-navigator.share({title:"NMC 1st BATCH NOTE",url:location.href});
-}else{
-navigator.clipboard.writeText(location.href);
-alert("Link copy hoise!");
-}
-}
-function playSound(){
-let video=document.getElementById("voiceVideo");
-video.currentTime=0;
-video.volume=1;
-video.muted=false;
-video.play().catch(()=>alert("Volume bariye abar click koro bro"));
-}
-let c=document.getElementById("particles"),x=c.getContext("2d");
-c.width=innerWidth;
-c.height=innerHeight;
-let p=[...Array(90)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,s:.5+Math.random()*1.5,r:1+Math.random()*2}));
-setInterval(()=>{
-x.clearRect(0,0,c.width,c.height);
-x.fillStyle="#f97316";
-p.forEach(o=>{
-x.beginPath();
-x.arc(o.x,o.y,o.r,0,7);
-x.fill();
-o.y-=o.s;
-if(o.y<0)o.y=c.height;
-});
-},30);
-</script>
-</body>
-</html>
+<div class="topic"><b>Head & Neck</b><a href="LINK">📄 PDF
