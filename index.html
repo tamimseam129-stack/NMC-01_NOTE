@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NMC 1st BATCH NOTE</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;padding:20px;background:#0a0a0f;color:#fff;overflow-x:hidden}
+#particles{position:fixed;inset:0;z-index:-1}
+#intro{position:fixed;inset:0;background:#000;z-index:99}
+#intro img{width:100%;height:100%;object-fit:cover}
+.title{position:absolute;bottom:60px;width:100%;text-align:center;text-shadow:0 0 25px red}
+.logo{text-align:center}.navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
+.anchor{font-size:80px;line-height:1}.nmcc{font-weight:bold;letter-spacing:3px;font-size:26px}
+h1{text-align:center;color:#f97316;font-size:34px}
+.card{width:100%;max-width:700px;height:380px;background:#1f2937;margin:22px auto;border-radius:22px;overflow:hidden;cursor:pointer;opacity:1 !important;filter:brightness(1.15)}
+.card img{width:100%;height:220px;object-fit:cover;display:block;filter:brightness(1.2) saturate(1.2)}
+.split{display:flex;height:220px}.split img{width:50%;height:220px}
+.card .info{height:160px;padding:10px 20px;text-align:center;overflow:hidden}
+.card h2{font-size:32px;margin:5px 0}
+.bioCard{border:3px solid #22c55e;box-shadow:0 0 25px #22c55e}
+.physioCard{border:3px solid #38bdf8;box-shadow:0 0 25px #38bdf8}
+.anatomyCard{border:3px solid #ef4444;box-shadow:0 0 25px #ef4444}
+.runner{font-size:52px;display:inline-block;animation:runSit 3s ease-in-out infinite}
+@keyframes runSit{
+0%{transform:translateX(-260px) translateY(0) rotate(-8deg)}
+35%{transform:translateX(0) translateY(-18px) rotate(5deg)}
+45%{transform:translateX(0) translateY(12px) scaleY(.82)}
+55%{transform:translateX(0) translateY(8px) scaleY(1)}
+80%{transform:translateX(0) translateY(8px)}
+100%{transform:translateX(260px) translateY(0) rotate(8deg)}
+}
+.banner{width:100%;max-width:700px;height:250px;object-fit:cover;border-radius:20px;display:block;margin:auto}
+.topic{display:flex;justify-content:space-between;align-items:center;background:#1f2937;padding:16px;margin:10px auto;max-width:700px;border-radius:15px}
+a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10px 18px;border:0;border-radius:10px;text-decoration:none;font-weight:bold}
+.page{display:none}
+</style></head><body>
+
+<canvas id="particles"></canvas>
+<div id="intro">
+<img id="introImg" src="https://i.ibb.co.com/s9HJ353f/bcc7afcd-69bb-4ccc-ac38-56ff9ae312e9.jpg">
+<div class="title"><div style="font-size:60px">⚽</div><h2>👑 CAPTAIN MODE</h2><p>NMC 1st BATCH NOTE</p></div>
+</div>
+
+<div class="logo"><div class="navy">NAVY</div><div class="anchor">⚕️⚓</div><div class="nmcc">NMCC '01</div></div>
+<h1>NMC 1st BATCH NOTE</h1>
+
+<div id="home">
+<div class="card bioCard" onclick="openPage('bio')">
+<img src="https://i.pinimg.com/736x/d5/8b/a5/d58ba528b631df82091782fe060d95cc.jpg">
+<div class="info"><h2>🧪 Biochemistry</h2><div class="runner">🏃‍♂️🧪🪑</div><p>Dour diye eshe boshe porlo!</p></div></div>
+
+<div class="card physioCard" onclick="openPage('physio')">
+<div class="split">
+<img src="https://www.lincare.com/-/media/Project/Lincare/Images/Conditions/Lungs-Illustration.jpg?h=360&iar=0&w=480&hash=E3AAB2B0F747068C917C2318646A0C47">
+<img src="https://i2.wp.com/www.minervaimaging.com/wp-content/uploads/2017/12/cardiovascular.jpg">
+</div>
+<div class="info"><h2>🫀 Physiology</h2><div class="runner">🏃‍♂️🫁🪑</div><p>Dour diye eshe boshe porlo!</p></div></div>
+
+<div class="card anatomyCard" onclick="openPage('anatomy')">
+<img src="https://images.fineartamerica.com/images-medium-large-5/461-human-skeleton-pixologicstudioscience-photo-library.jpg">
+<div class="info"><h2>🦴 Anatomy</h2><div class="runner">💀🦴🪑</div><p>Skeleton dour diye eshe boshe porlo!</p></div></div>
+</div>
+
+<div id="bio" class="page"><button onclick="goHome()">← Back</button><h1>🧪 Biochemistry</h1>
+<img class="banner" src="https://i.pinimg.com/736x/d5/8b/a5/d58ba528b631df82091782fe060d95cc.jpg">
+<div class="topic"><b>Cell & Membrane</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Protein & Amino Acid</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Enzyme</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Carbohydrate Chemistry</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Lipid Chemistry</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Vitamin</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Mineral</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Carbohydrate Metabolism</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Lipid Metabolism</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Protein Metabolism</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Molecular Biology</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Genetics</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Nutrition</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Clinical Biochemistry</b><a href="LINK">📄 PDF</a></div>
+</div>
+
+<div id="physio" class="page"><button onclick="goHome()">← Back</button><h1>🫀 Physiology</h1>
+<div class="topic"><b>General Physiology</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Blood</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Cardiovascular System</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Respiratory System</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Gastrointestinal System</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Renal System</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Endocrine System</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Reproductive System</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Nervous System</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Special Senses</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Muscle Physiology</b><a href="LINK">📄 PDF</a></div>
+</div>
+
+<div id="anatomy" class="page"><button onclick="goHome()">← Back</button><h1>🦴 Anatomy</h1>
+<img class="banner" src="https://images.fineartamerica.com/images-medium-large-5/461-human-skeleton-pixologicstudioscience-photo-library.jpg">
+<div class="topic"><b>General Anatomy</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Upper Limb</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Lower Limb</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Thorax</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Abdomen</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Pelvis & Perineum</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Head & Neck</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Neuroanatomy</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Histology</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Embryology</b><a href="LINK">📄 PDF</a></div>
+<div class="topic"><b>Genetics</b><a href="LINK">📄 PDF</a></div>
+</div>
+
+<script>
+gsap.fromTo("#introImg",{scale:1.5},{scale:1,duration:4});
+setTimeout(()=>{document.getElementById("intro").style.display="none"},5000);
+function openPage(id){
+document.getElementById("home").style.display="none";
+["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
+document.getElementById(id).style.display="block";window.scrollTo(0,0);
+}
+function goHome(){
+["bio","physio","anatomy"].forEach(p=>document.getElementById(p).style.display="none");
+document.getElementById("home").style.display="block";
+}
+let c=document.getElementById("particles"),x=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[...Array(90)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,s:.5+Math.random()*1.5,r:1+Math.random()*2}));
+setInterval(()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle="#f97316";
+p.forEach(o=>{x.beginPath();x.arc(o.x,o.y,o.r,0,7);x.fill();o.y-=o.s;if(o.y<0)o.y=c.height})},30);
+</script>
+</body></html>
