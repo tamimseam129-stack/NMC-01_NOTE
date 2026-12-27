@@ -54,7 +54,7 @@ a,button{background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;padding:10
 <div class="btns">
 <button class="share" onclick="shareApp()">📤 Share</button>
 <button onclick="document.body.classList.toggle('light')">🌙 Light/Dark</button>
-<button onclick="playSound()">📢 এই পড়তে বস!</button>
+<button onclick="playSound()">📢 Ei Porte Bos!</button>
 </div>
 <div class="progressBox"><div id="progress">0%</div></div>
 <p style="text-align:center">📊 Pora sesh progress</p>
@@ -148,8 +148,8 @@ function searchChapter(){let q=document.getElementById("search").value.toLowerCa
 function shareApp(){if(navigator.share){navigator.share({title:"NMC 1st BATCH NOTE",url:location.href})}else{navigator.clipboard.writeText(location.href);alert("Link copy hoise!")}}
 function playSound(){
 speechSynthesis.cancel();
-let voice=new SpeechSynthesisUtterance("এই পড়তে বস! এই পড়তে বস!");
-voice.lang="bn-BD";voice.rate=.85;voice.pitch=1.1;voice.volume=1;
+let voice=new SpeechSynthesisUtterance("Ay por-tay bos! Ay por-tay bos!");
+voice.lang="en-US";voice.rate=.75;voice.pitch=1;voice.volume=1;
 speechSynthesis.speak(voice);
 }
 let c=document.getElementById("particles"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
