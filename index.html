@@ -471,6 +471,9 @@ v.onended=hideIntro;
 setTimeout(hideIntro,15000)
 }
 function hideIntro(){
+let v=document.getElementById('introVideo');
+v.pause();
+v.currentTime=0;
 document.getElementById('intro').style.display='none'
 }
 function openPage(id){
