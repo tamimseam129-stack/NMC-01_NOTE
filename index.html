@@ -45,7 +45,7 @@ animation:pulse 1s infinite alternate
 }
 @keyframes pulse{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
 #skipBtn{position:absolute;bottom:25px;right:20px;z-index:100;display:none;background:rgba(0,0,0,.7);border:2px solid #fff;border-radius:30px}
-.logo,.captain,h1,.notice,#search,.btns,.progressBox,#home,.page{position:relative;z-index:3}
+.logo,.captain,h1,.notice,#search,.btns,.progressBox,#home,.page,.mainVideo{position:relative;z-index:3}
 .logo{text-align:center}
 .navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
 .anchor{font-size:70px;display:inline-block;animation:swing 2s infinite}
@@ -71,6 +71,16 @@ text-align:center;font-weight:bold;border:2px solid #fff;
 animation:pop 1s infinite alternate
 }
 @keyframes pop{to{transform:scale(1.03);box-shadow:0 0 30px #facc15}}
+.mainVideo{
+width:100%;
+max-width:700px;
+display:block;
+margin:15px auto;
+border-radius:22px;
+border:3px solid #facc15;
+box-shadow:0 0 35px #f97316;
+background:#000
+}
 #search{
 width:100%;max-width:700px;display:block;margin:15px auto;padding:16px;
 font-size:18px;border-radius:15px;border:3px solid #facc15;
@@ -154,11 +164,11 @@ pointer-events:none;animation:up 6s linear forwards
 <img class="captain" src="7da50a8d-1493-450e-a80b-bf1c075474ae.jpeg">
 <h1>NMC 1st BATCH NOTE</h1>
 <div class="notice"></div>
+<video class="mainVideo" src="watermarked_video.mov" controls autoplay muted loop playsinline></video>
 <input id="search" placeholder="✨🔍 Chapter khujo... jemon Enzyme" onkeyup="searchChapter()">
 <div class="btns">
 <button class="share" onclick="shareApp()">📤 Share</button>
 <button onclick="document.body.classList.toggle('light')">🌙 Light/Dark</button>
-<button onclick="playSound()">📢 Ei Porte Bos!</button>
 </div>
 <div class="progressBox"><div id="progress">0%</div></div>
 <p style="text-align:center;position:relative;z-index:3">📊 Pora sesh progress</p>
@@ -204,11 +214,6 @@ document.querySelectorAll('.topic').forEach(t=>t.style.display=t.innerText.toLow
 function shareApp(){
 navigator.share?navigator.share({title:'NMC 1st BATCH NOTE',url:location.href}):(navigator.clipboard.writeText(location.href),alert('Link copy hoise!'))
 }
-function playSound(){
-let u=new SpeechSynthesisUtterance('Ei porte bos!');
-u.lang='bn-BD';
-speechSynthesis.speak(u)
-}
 function toggleStar(s){
 s.innerText=s.innerText=='☆'?'⭐':'☆';
 let a=document.querySelectorAll('.star');
@@ -216,9 +221,9 @@ let p=Math.round([...a].filter(x=>x.innerText=='⭐').length/a.length*100);
 progress.style.width=p+'%';
 progress.innerText=p+'%'
 }
-let notices=['📢 Ei porte bos!','⚓ অরণ্যক - ০১','🩺 NMC 1st Batch Note','🔥 Ajke pora sesh korte hobe!'];
+let notices=['⚓ অরণ্যক - ০১','🩺 NMC 1st Batch Note','🔥 Ajke pora sesh korte hobe!'];
 let ni=0;
-setInterval(()=>document.querySelector('.notice').innerText=notices[ni++%4],2500);
+setInterval(()=>document.querySelector('.notice').innerText=notices[ni++%3],2500);
 let em=['⚓','🩺','🧪','🫀','🦴','📚','🔥','⭐'];
 setInterval(()=>{
 let e=document.createElement('div');
