@@ -5,317 +5,134 @@
 <title>NMC 1st BATCH NOTE</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@800&family=Pacifico&display=swap" rel="stylesheet">
 <style>
-*{
-box-sizing:border-box
-}
+*{box-sizing:border-box}
 body{
 font-family:Arial;
 margin:0;
 padding:20px;
-background:#0a0a0f;
 color:#fff;
-overflow-x:hidden
+overflow-x:hidden;
+background:radial-gradient(circle at top,#1e1b4b,#0a0a0f 60%) fixed
 }
-body.light{
-background:#f3f4f6;
-color:#111
-}
-body.light .card,body.light .topic{
-background:#fff;
-color:#111
-}
-#particles{
+body::before{
+content:"";
 position:fixed;
 inset:0;
-z-index:1;
-pointer-events:none
+pointer-events:none;
+background:linear-gradient(45deg,#dc262633,#f9731633,#38bdf833,#22c55e33);
+background-size:300% 300%;
+animation:bgMove 8s ease infinite
 }
-#intro{
-position:fixed;
-inset:0;
-background:#000;
-z-index:99
-}
-#intro video{
-width:100%;
-height:100%;
-object-fit:contain;
-display:none
-}
+@keyframes bgMove{50%{background-position:100% 50%}}
+body.light{background:#f3f4f6;color:#111}
+body.light .card,body.light .topic{background:#fff;color:#111}
+#particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+#intro{position:fixed;inset:0;background:#000;z-index:99}
+#intro video{width:100%;height:100%;object-fit:contain;display:none}
 #enterScreen{
-position:absolute;
-inset:0;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
+position:absolute;inset:0;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center;
 background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.7)),url("IMG_5398.png") center/cover
 }
-.title09{
-font-family:'Baloo Da 2';
-font-size:48px;
-text-shadow:0 0 20px #f97316,0 0 35px #dc2626;
-animation:glow 1s infinite alternate
-}
-@keyframes glow{
-to{transform:scale(1.05)}
-}
-.subTitle{
-font-weight:bold;
-letter-spacing:3px;
-background:rgba(0,0,0,.45);
-padding:8px 18px;
-border-radius:30px;
-border:1px solid #f97316
-}
+.title09{font-family:'Baloo Da 2';font-size:48px;text-shadow:0 0 20px #f97316;animation:glow 1s infinite alternate}
+@keyframes glow{to{transform:scale(1.05)}}
+.subTitle{font-weight:bold;letter-spacing:3px;background:rgba(0,0,0,.45);padding:8px 18px;border-radius:30px;border:1px solid #f97316}
 #enterBtn{
-font-family:Pacifico;
-font-size:34px;
-padding:14px 55px;
-border-radius:60px;
+font-family:Pacifico;font-size:34px;padding:14px 55px;border-radius:60px;
 background:linear-gradient(45deg,#dc2626,#f97316,#facc15);
-border:3px solid #fff;
-box-shadow:0 0 35px #f97316;
+border:3px solid #fff;box-shadow:0 0 35px #f97316;
 animation:pulse 1s infinite alternate
 }
-@keyframes pulse{
-from{transform:scale(1) rotate(-2deg)}
-to{transform:scale(1.08) rotate(2deg)}
-}
-#skipBtn{
-position:absolute;
-bottom:25px;
-right:20px;
-z-index:100;
-background:rgba(0,0,0,.7);
-border:2px solid #fff;
-border-radius:30px;
-display:none
-}
-.logo{
-text-align:center
-}
-.navy{
-color:#3b82f6;
-font-weight:bold;
-letter-spacing:5px;
-font-size:22px
-}
-.anchor{
-font-size:70px
-}
-.nmcc{
-font-weight:bold;
-letter-spacing:3px;
-font-size:26px
-}
+@keyframes pulse{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
+#skipBtn{position:absolute;bottom:25px;right:20px;z-index:100;display:none;background:rgba(0,0,0,.7);border:2px solid #fff;border-radius:30px}
+.logo,.captain,h1,.notice,#search,.btns,.progressBox,#home,.page{position:relative;z-index:3}
+.logo{text-align:center}
+.navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
+.anchor{font-size:70px;display:inline-block;animation:swing 2s infinite}
+@keyframes swing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.nmcc{font-weight:bold;letter-spacing:3px;font-size:26px}
 .captain{
-width:180px;
-height:180px;
-border-radius:50%;
-object-fit:contain;
-background:#000;
-border:4px solid #f97316;
-display:block;
-margin:10px auto;
-animation:spinGlow 4s infinite
+width:180px;height:180px;border-radius:50%;object-fit:contain;background:#000;
+border:5px solid #facc15;display:block;margin:10px auto;
+box-shadow:0 0 40px #f97316;animation:bob 2s infinite
 }
-@keyframes spinGlow{
-50%{box-shadow:0 0 45px #facc15,0 0 70px #dc2626}
-}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
 h1{
-text-align:center;
-color:#f97316;
-font-size:34px;
-animation:titleBounce 1s infinite alternate
+text-align:center;font-size:40px;
+background:linear-gradient(90deg,#facc15,#f97316,#dc2626,#38bdf8,#facc15);
+background-size:200%;-webkit-background-clip:text;background-clip:text;
+color:transparent;animation:shineText 3s linear infinite
 }
-@keyframes titleBounce{
-to{
-transform:scale(1.06);
-text-shadow:0 0 30px #facc15,0 0 50px #dc2626
-}
-}
+@keyframes shineText{to{background-position:200%}}
 .notice{
-max-width:700px;
-min-height:58px;
-margin:15px auto;
+max-width:700px;margin:15px auto;padding:16px;border-radius:15px;
 background:linear-gradient(45deg,#dc2626,#f97316);
-padding:16px;
-border-radius:15px;
-text-align:center;
-font-weight:bold
+text-align:center;font-weight:bold;border:2px solid #fff;
+animation:pop 1s infinite alternate
 }
+@keyframes pop{to{transform:scale(1.03);box-shadow:0 0 30px #facc15}}
 #search{
-width:100%;
-max-width:700px;
-display:block;
-margin:15px auto;
-padding:16px;
-font-size:18px;
-border-radius:15px;
-border:3px solid #facc15;
-background:#1f2937;
-color:#fff;
-animation:shine 1.2s infinite alternate
+width:100%;max-width:700px;display:block;margin:15px auto;padding:16px;
+font-size:18px;border-radius:15px;border:3px solid #facc15;
+background:rgba(255,255,255,.1);color:#fff
 }
-@keyframes shine{
-to{box-shadow:0 0 25px #facc15,0 0 50px #f97316}
-}
-.btns{
-text-align:center
-}
-.btns button{
-margin:5px
-}
-.share{
-background:#22c55e !important
-}
-.progressBox{
-max-width:700px;
-margin:15px auto;
-background:#374151;
-border-radius:20px;
-overflow:hidden
-}
-#progress{
-height:24px;
-width:0%;
-background:linear-gradient(45deg,#22c55e,#38bdf8);
-text-align:center;
-font-weight:bold
-}
+.btns{text-align:center}
+.btns button{margin:5px;box-shadow:0 0 20px #f97316;border:2px solid #fff}
+.share{background:#22c55e!important}
+.progressBox{max-width:700px;margin:15px auto;background:#374151;border-radius:20px;overflow:hidden;border:2px solid #38bdf8}
+#progress{height:24px;width:0;background:linear-gradient(45deg,#22c55e,#38bdf8);text-align:center;font-weight:bold}
 .card{
-width:100%;
-max-width:700px;
-height:380px;
-background:#1f2937;
-margin:22px auto;
-border-radius:22px;
-overflow:hidden;
-cursor:pointer;
-animation:floatCard 3s ease-in-out infinite
+position:relative;max-width:700px;margin:22px auto;border-radius:28px;
+overflow:hidden;cursor:pointer;background:rgba(255,255,255,.07);
+backdrop-filter:blur(14px);border:3px solid var(--c);
+box-shadow:0 0 25px var(--c);animation:float 3s infinite;transition:.3s
 }
-@keyframes floatCard{
-50%{transform:translateY(-10px)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.card:hover{transform:scale(1.03) rotate(-1deg)}
+.card::after{
+content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+transform:translateX(-120%);animation:shine 3s infinite
 }
-.card:active{
-transform:scale(.95) rotate(-1deg)
-}
-.card img{
-width:100%;
-height:220px;
-object-fit:cover;
-display:block
-}
-.split{
-display:flex
-}
-.split img{
-width:50%
-}
-.info{
-height:160px;
-padding:10px 20px;
-text-align:center
-}
-.info h2{
-font-size:32px;
-margin:5px
-}
-.bioCard{
-border:3px solid #22c55e;
-box-shadow:0 0 25px #22c55e
-}
-.physioCard{
-border:3px solid #38bdf8;
-box-shadow:0 0 25px #38bdf8
-}
-.anatomyCard{
-border:3px solid #ef4444;
-box-shadow:0 0 25px #ef4444
-}
-.extraCard{
-border:3px solid #facc15;
-box-shadow:0 0 25px #facc15
-}
-.youtubeCard{
-border:3px solid red;
-box-shadow:0 0 25px red
-}
-.telegramCard{
-border:3px solid #229ed9;
-box-shadow:0 0 25px #229ed9
-}
-.runner{
-font-size:52px;
-display:inline-block;
-animation:runSit 3s infinite
-}
-@keyframes runSit{
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.card img{width:100%;height:220px;object-fit:cover;display:block;transition:.5s}
+.card:hover img{transform:scale(1.12)}
+.info{padding:10px 20px;text-align:center}
+.info h2{font-size:32px;margin:5px;animation:wig 1.5s infinite}
+@keyframes wig{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.05)}}
+.info p{color:#facc15;font-weight:bold}
+.runner{font-size:52px;display:inline-block;animation:run 3s infinite}
+@keyframes run{
 0%{transform:translateX(-260px)}
 35%{transform:translateY(-18px)}
 45%,80%{transform:translateY(10px) scaleY(.85)}
 100%{transform:translateX(260px)}
 }
 .banner{
-width:100%;
-max-width:700px;
-height:250px;
-object-fit:cover;
-border-radius:20px;
-display:block;
-margin:auto
+width:100%;max-width:700px;height:250px;object-fit:cover;
+border-radius:20px;display:block;margin:auto;
+border:3px solid #f97316;box-shadow:0 0 35px #f97316
 }
 .topic{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-background:#1f2937;
-padding:16px;
-margin:10px auto;
-max-width:700px;
-border-radius:15px;
-animation:topicIn .5s
+display:flex;align-items:center;gap:8px;max-width:700px;
+background:rgba(255,255,255,.08);backdrop-filter:blur(12px);
+border:1px solid #ffffff40;padding:16px;margin:10px auto;
+border-radius:18px;transition:.3s
 }
-@keyframes topicIn{
-from{
-opacity:0;
-transform:translateY(25px)
-}
-}
-.topic b{
-flex:1
-}
-.star{
-font-size:24px;
-background:none;
-border:0;
-cursor:pointer
-}
+.topic:hover{transform:scale(1.03) translateX(8px);box-shadow:0 0 20px #f97316}
+.topic b{flex:1}
+.star{font-size:24px;background:none;border:0;cursor:pointer}
 a,button{
-background:linear-gradient(45deg,#dc2626,#f97316);
-color:#fff;
-padding:10px 16px;
-border:0;
-border-radius:10px;
-text-decoration:none;
-font-weight:bold
+background:linear-gradient(45deg,#dc2626,#f97316);color:#fff;
+padding:10px 16px;border:0;border-radius:10px;
+text-decoration:none;font-weight:bold
 }
-a:active,button:active{
-transform:scale(.9)
+.page{display:none}
+.floatEmoji{
+position:fixed;bottom:-50px;font-size:32px;z-index:2;
+pointer-events:none;animation:up 6s linear forwards
 }
-.page{
-display:none;
-animation:slideIn .5s
-}
-@keyframes slideIn{
-from{
-opacity:0;
-transform:translateX(80px)
-}
-}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 </style>
 </head>
 <body>
@@ -343,225 +160,85 @@ transform:translateX(80px)
 <button onclick="document.body.classList.toggle('light')">🌙 Light/Dark</button>
 <button onclick="playSound()">📢 Ei Porte Bos!</button>
 </div>
-<div class="progressBox">
-<div id="progress">0%</div>
-</div>
-<p style="text-align:center">📊 Pora sesh progress</p>
-<div id="home">
-<div class="card bioCard" onclick="openPage('bio')">
-<img src="https://i.pinimg.com/736x/d5/8b/a5/d58ba528b631df82091782fe060d95cc.jpg">
-<div class="info">
-<h2>🧪 Biochemistry</h2>
-<div class="runner">🏃‍♂️🧪🪑</div>
-<p>Dour diye eshe boshe porlo!</p>
-</div>
-</div>
-<div class="card physioCard" onclick="openPage('physio')">
-<div class="split">
-<img src="https://www.lincare.com/-/media/Project/Lincare/Images/Conditions/Lungs-Illustration.jpg?h=360&w=480">
-<img src="https://i2.wp.com/www.minervaimaging.com/wp-content/uploads/2017/12/cardiovascular.jpg">
-</div>
-<div class="info">
-<h2>🫀 Physiology</h2>
-<div class="runner">🏃‍♂️🫁🪑</div>
-<p>Dour diye eshe boshe porlo!</p>
-</div>
-</div>
-<div class="card anatomyCard" onclick="openPage('anatomy')">
-<img src="https://images.fineartamerica.com/images-medium-large-5/461-human-skeleton-pixologicstudioscience-photo-library.jpg">
-<div class="info">
-<h2>🦴 Anatomy</h2>
-<div class="runner">💀🦴🪑</div>
-<p>Skeleton dour diye eshe boshe porlo!</p>
-</div>
-</div>
-<div class="card extraCard" onclick="openPage('extra')">
-<img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900">
-<div class="info">
-<h2>📚 Extra Notes</h2>
-<div class="runner">🏃‍♂️📚🪑</div>
-<p>Dour diye eshe boshe porlo!</p>
-</div>
-</div>
-<div class="card youtubeCard" onclick="openPage('youtube')">
-<img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900">
-<div class="info">
-<h2>▶️ YouTube Videos</h2>
-<div class="runner">🏃‍♂️▶️🪑</div>
-<p>Dour diye eshe boshe porlo!</p>
-</div>
-</div>
-<div class="card telegramCard" onclick="openPage('telegram')">
-<img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=900">
-<div class="info">
-<h2>✈️ Telegram Important MBBS Videos</h2>
-<div class="runner">🏃‍♂️✈️🪑</div>
-<p>Dour diye eshe boshe porlo!</p>
-</div>
-</div>
-</div>
-<div id="bio" class="page">
-<button onclick="goHome()">← Back</button>
-<h1>🧪 Biochemistry</h1>
-<img class="banner" src="https://i.pinimg.com/736x/d5/8b/a5/d58ba528b631df82091782fe060d95cc.jpg">
-<div class="topic"><b>Enzyme</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Carbohydrate</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Protein</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Lipid</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Vitamin</b><a href="LINK">📄 PDF</a></div>
-</div>
-<div id="physio" class="page">
-<button onclick="goHome()">← Back</button>
-<h1>🫀 Physiology</h1>
-<img class="banner" src="https://i2.wp.com/www.minervaimaging.com/wp-content/uploads/2017/12/cardiovascular.jpg">
-<div class="topic"><b>Respiratory System</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Cardiovascular System</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Blood</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Nerve Muscle</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>GIT</b><a href="LINK">📄 PDF</a></div>
-</div>
-<div id="anatomy" class="page">
-<button onclick="goHome()">← Back</button>
-<h1>🦴 Anatomy</h1>
-<img class="banner" src="https://images.fineartamerica.com/images-medium-large-5/461-human-skeleton-pixologicstudioscience-photo-library.jpg">
-<div class="topic"><b>Upper Limb</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Lower Limb</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Thorax</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Abdomen</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Head Neck</b><a href="LINK">📄 PDF</a></div>
-</div>
-<div id="extra" class="page">
-<button onclick="goHome()">← Back</button>
-<h1>📚 Extra Notes</h1>
-<img class="banner" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900">
-<div class="topic"><b>Moore's Clinical Anatomy Flash Cards</b><a href="Moore%27s%20clinical%20anatomy%20flash%20cards%20(%20PDFDrive%20).pdf">📄 PDF</a></div>
-<div class="topic"><b>Extra Note 2</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Extra Note 3</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Extra Note 4</b><a href="LINK">📄 PDF</a></div>
-<div class="topic"><b>Extra Note 5</b><a href="LINK">📄 PDF</a></div>
-</div>
-<div id="youtube" class="page">
-<button onclick="goHome()">← Back</button>
-<h1>▶️ YouTube Videos</h1>
-<img class="banner" src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900">
-<div class="topic"><b>YouTube Video 1</b><a href="LINK">▶️ Watch</a></div>
-<div class="topic"><b>YouTube Video 2</b><a href="LINK">▶️ Watch</a></div>
-<div class="topic"><b>YouTube Video 3</b><a href="LINK">▶️ Watch</a></div>
-<div class="topic"><b>YouTube Video 4</b><a href="LINK">▶️ Watch</a></div>
-<div class="topic"><b>YouTube Video 5</b><a href="LINK">▶️ Watch</a></div>
-</div>
-<div id="telegram" class="page">
-<button onclick="goHome()">← Back</button>
-<h1>✈️ Telegram Important MBBS Videos</h1>
-<img class="banner" src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=900">
-<div class="topic"><b>Telegram Video 1</b><a href="LINK">✈️ Watch</a></div>
-<div class="topic"><b>Telegram Video 2</b><a href="LINK">✈️ Watch</a></div>
-<div class="topic"><b>Telegram Video 3</b><a href="LINK">✈️ Watch</a></div>
-<div class="topic"><b>Telegram Video 4</b><a href="LINK">✈️ Watch</a></div>
-<div class="topic"><b>Telegram Video 5</b><a href="LINK">✈️ Watch</a></div>
-</div>
+<div class="progressBox"><div id="progress">0%</div></div>
+<p style="text-align:center;position:relative;z-index:3">📊 Pora sesh progress</p>
+<div id="home"></div>
+<div id="pages"></div>
 <script>
+const DATA=[
+{id:'bio',t:'🧪 Biochemistry',c:'#22c55e',r:'🏃‍♂️🧪🪑',img:'https://i.pinimg.com/736x/d5/8b/a5/d58ba528b631df82091782fe060d95cc.jpg',b:'📄 PDF',topics:[['Enzyme','LINK'],['Carbohydrate','LINK'],['Protein','LINK'],['Lipid','LINK'],['Vitamin','LINK']]},
+{id:'physio',t:'🫀 Physiology',c:'#38bdf8',r:'🏃‍♂️🫁🪑',img:'https://i2.wp.com/www.minervaimaging.com/wp-content/uploads/2017/12/cardiovascular.jpg',b:'📄 PDF',topics:[['Respiratory System','LINK'],['Cardiovascular System','LINK'],['Blood','LINK'],['Nerve Muscle','LINK'],['GIT','LINK']]},
+{id:'anatomy',t:'🦴 Anatomy',c:'#ef4444',r:'💀🦴🪑',img:'https://images.fineartamerica.com/images-medium-large-5/461-human-skeleton-pixologicstudioscience-photo-library.jpg',b:'📄 PDF',topics:[['Upper Limb','LINK'],['Lower Limb','LINK'],['Thorax','LINK'],['Abdomen','LINK'],['Head Neck','LINK']]},
+{id:'extra',t:'📚 Extra Notes',c:'#facc15',r:'🏃‍♂️📚🪑',img:'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900',b:'📄 PDF',topics:[["Moore's Clinical Anatomy Flash Cards","Moore%27s%20clinical%20anatomy%20flash%20cards%20(%20PDFDrive%20).pdf"],['Extra Note 2','LINK'],['Extra Note 3','LINK'],['Extra Note 4','LINK'],['Extra Note 5','LINK']]},
+{id:'youtube',t:'▶️ YouTube Videos',c:'red',r:'🏃‍♂️▶️🪑',img:'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=900',b:'▶️ Watch',topics:[['YouTube Video 1','LINK'],['YouTube Video 2','LINK'],['YouTube Video 3','LINK'],['YouTube Video 4','LINK'],['YouTube Video 5','LINK']]},
+{id:'telegram',t:'✈️ Telegram Important MBBS Videos',c:'#229ed9',r:'🏃‍♂️✈️🪑',img:'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=900',b:'✈️ Watch',topics:[['Telegram Video 1','LINK'],['Telegram Video 2','LINK'],['Telegram Video 3','LINK'],['Telegram Video 4','LINK'],['Telegram Video 5','LINK']]}
+];
+home.innerHTML=DATA.map(s=>`<div class="card" style="--c:${s.c}" onclick="openPage('${s.id}')"><img src="${s.img}"><div class="info"><h2>${s.t}</h2><div class="runner">${s.r}</div><p>Dour diye eshe boshe porlo!</p></div></div>`).join('');
+pages.innerHTML=DATA.map(s=>`<div id="${s.id}" class="page"><button onclick="goHome()">← Back</button><h1>${s.t}</h1><img class="banner" src="${s.img}">${s.topics.map(t=>`<div class="topic"><button class="star" onclick="toggleStar(this)">☆</button><b>${t[0]}</b><a href="${t[1]}">${s.b}</a></div>`).join('')}</div>`).join('');
 function startIntro(){
-let v=document.getElementById('introVideo');
-document.getElementById('enterScreen').style.display='none';
-v.style.display='block';
-document.getElementById('skipBtn').style.display='block';
-v.play();
-v.onended=hideIntro;
+enterScreen.style.display='none';
+introVideo.style.display='block';
+skipBtn.style.display='block';
+introVideo.play();
+introVideo.onended=hideIntro;
 setTimeout(hideIntro,15000)
 }
-function hideIntro(){
-let v=document.getElementById('introVideo');
-v.pause();
-v.currentTime=0;
-document.getElementById('intro').style.display='none'
-}
+function hideIntro(){introVideo.pause();intro.style.display='none'}
 function openPage(id){
-document.getElementById('home').style.display='none';
+home.style.display='none';
 document.querySelectorAll('.page').forEach(p=>p.style.display='none');
 document.getElementById(id).style.display='block';
-window.scrollTo(0,0)
+scrollTo(0,0)
 }
 function goHome(){
 document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-document.getElementById('home').style.display='block'
+home.style.display='block'
 }
 function searchChapter(){
-let q=document.getElementById('search').value.toLowerCase();
-if(!q){
-goHome();
-return
-}
-document.getElementById('home').style.display='none';
+let q=search.value.toLowerCase();
+if(!q)return goHome();
+home.style.display='none';
 document.querySelectorAll('.page').forEach(p=>p.style.display='block');
 document.querySelectorAll('.topic').forEach(t=>t.style.display=t.innerText.toLowerCase().includes(q)?'flex':'none')
 }
 function shareApp(){
-if(navigator.share){
-navigator.share({title:'NMC 1st BATCH NOTE',url:location.href})
-}else{
-navigator.clipboard.writeText(location.href);
-alert('Link copy hoise!')
-}
+navigator.share?navigator.share({title:'NMC 1st BATCH NOTE',url:location.href}):(navigator.clipboard.writeText(location.href),alert('Link copy hoise!'))
 }
 function playSound(){
 let u=new SpeechSynthesisUtterance('Ei porte bos!');
 u.lang='bn-BD';
 speechSynthesis.speak(u)
 }
-let notices=[
-'📢 Ei porte bos!',
-'⚓ অরণ্যক - ০১',
-'🩺 NMC 1st Batch Note',
-'🔥 Ajke pora sesh korte hobe!'
-];
-let ni=0;
-document.querySelector('.notice').innerText=notices[0];
-setInterval(()=>{
-document.querySelector('.notice').innerText=notices[ni++%notices.length]
-},2500);
-document.querySelectorAll('.topic').forEach(t=>{
-let s=document.createElement('button');
-s.className='star';
-s.innerText='☆';
-s.onclick=()=>{
+function toggleStar(s){
 s.innerText=s.innerText=='☆'?'⭐':'☆';
-updateProgress()
-};
-t.prepend(s)
-});
-function updateProgress(){
-let all=document.querySelectorAll('.star').length;
-let done=[...document.querySelectorAll('.star')].filter(s=>s.innerText=='⭐').length;
-let p=Math.round(done/all*100);
-let bar=document.getElementById('progress');
-bar.style.width=p+'%';
-bar.innerText=p+'%'
+let a=document.querySelectorAll('.star');
+let p=Math.round([...a].filter(x=>x.innerText=='⭐').length/a.length*100);
+progress.style.width=p+'%';
+progress.innerText=p+'%'
 }
-let c=document.getElementById('particles');
-let x=c.getContext('2d');
-c.width=innerWidth;
-c.height=innerHeight;
-let ps=Array.from({length:150},()=>({
-x:Math.random()*c.width,
-y:Math.random()*c.height,
-r:Math.random()*3+1,
-s:Math.random()*1.5+.5,
-d:Math.random()*2-1
-}));
+let notices=['📢 Ei porte bos!','⚓ অরণ্যক - ০১','🩺 NMC 1st Batch Note','🔥 Ajke pora sesh korte hobe!'];
+let ni=0;
+setInterval(()=>document.querySelector('.notice').innerText=notices[ni++%4],2500);
+let em=['⚓','🩺','🧪','🫀','🦴','📚','🔥','⭐'];
 setInterval(()=>{
-x.clearRect(0,0,c.width,c.height);
+let e=document.createElement('div');
+e.className='floatEmoji';
+e.innerText=em[Math.random()*em.length|0];
+e.style.left=Math.random()*95+'vw';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),6000)
+},900);
+let x=particles.getContext('2d');
+particles.width=innerWidth;
+particles.height=innerHeight;
+let ps=Array.from({length:150},()=>({x:Math.random()*particles.width,y:Math.random()*particles.height,r:Math.random()*3+1,s:Math.random()*1.5+.5}));
+setInterval(()=>{
+x.clearRect(0,0,particles.width,particles.height);
 x.fillStyle='white';
 ps.forEach(p=>{
-x.beginPath();
-x.arc(p.x,p.y,p.r,0,7);
-x.fill();
+x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
 p.y+=p.s;
-p.x+=Math.sin(p.y/30)*p.d;
-if(p.y>c.height){
-p.y=-5;
-p.x=Math.random()*c.width
-}
+if(p.y>particles.height){p.y=-5;p.x=Math.random()*particles.width}
 })
 },30);
 </script>
