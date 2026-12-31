@@ -45,7 +45,16 @@ animation:pulse 1s infinite alternate
 }
 @keyframes pulse{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
 #skipBtn{position:absolute;bottom:25px;right:20px;z-index:100;display:none;background:rgba(0,0,0,.7);border:2px solid #fff;border-radius:30px}
-.logo,.captain,h1,.notice,#search,.btns,.progressBox,#home,.page,.mainVideo{position:relative;z-index:3}
+.logo,.captain,h1,.notice,#search,.btns,.progressBox,#home,.page,.mainVideo,.newYear{position:relative;z-index:3}
+.newYear{
+max-width:700px;margin:15px auto;padding:20px;border-radius:25px;
+text-align:center;background:linear-gradient(45deg,#7c3aed,#dc2626,#f97316,#facc15);
+border:3px solid #fff;box-shadow:0 0 40px #facc15;
+animation:pop 1s infinite alternate;cursor:pointer
+}
+.newYear h2{font-size:42px;margin:0;text-shadow:0 0 20px #fff}
+.newYear .year{font-size:70px;font-weight:bold;color:#fff;text-shadow:0 0 30px #facc15;line-height:1}
+.newYear p{font-weight:bold;margin:8px 0 0}
 .logo{text-align:center}
 .navy{color:#3b82f6;font-weight:bold;letter-spacing:5px;font-size:22px}
 .anchor{font-size:70px;display:inline-block;animation:swing 2s infinite}
@@ -152,6 +161,7 @@ pointer-events:none;animation:up 6s linear forwards
 <div id="enterScreen">
 <h2 class="title09">অরণ্যক - ০১⚓️🩺</h2>
 <p class="subTitle">NMC 1st BATCH NOTE</p>
+<p class="subTitle">🎉 Happy New Year 2027 🎉</p>
 <button id="enterBtn" onclick="startIntro()">Enter</button>
 </div>
 <button id="skipBtn" onclick="hideIntro()">Skip ⏭️</button>
@@ -163,12 +173,18 @@ pointer-events:none;animation:up 6s linear forwards
 </div>
 <img class="captain" src="7da50a8d-1493-450e-a80b-bf1c075474ae.jpeg">
 <h1>NMC 1st BATCH NOTE</h1>
+<div class="newYear" onclick="fireworks()">
+<h2>🎉 Happy New Year 🎉</h2>
+<div class="year">2027</div>
+<p>অরণ্যক - ০১ ⚓🩺 | Notun bochor, notun pora! ✨<br>Tap korlei fireworks 🎆</p>
+</div>
 <div class="notice"></div>
 <video class="mainVideo" src="watermarked_video.mov" controls autoplay muted loop playsinline></video>
 <input id="search" placeholder="✨🔍 Chapter khujo... jemon Enzyme" onkeyup="searchChapter()">
 <div class="btns">
 <button class="share" onclick="shareApp()">📤 Share</button>
 <button onclick="document.body.classList.toggle('light')">🌙 Light/Dark</button>
+<button onclick="fireworks()">🎆 Fireworks</button>
 </div>
 <div class="progressBox"><div id="progress">0%</div></div>
 <p style="text-align:center;position:relative;z-index:3">📊 Pora sesh progress</p>
@@ -193,7 +209,18 @@ introVideo.play();
 introVideo.onended=hideIntro;
 setTimeout(hideIntro,15000)
 }
-function hideIntro(){introVideo.pause();intro.style.display='none'}
+function hideIntro(){introVideo.pause();intro.style.display='none';fireworks()}
+function fireworks(){
+for(let i=0;i<40;i++){
+let e=document.createElement('div');
+e.className='floatEmoji';
+e.innerText=['🎆','🎇','✨','🎉','⭐'][Math.random()*5|0];
+e.style.left=Math.random()*95+'vw';
+e.style.fontSize=(24+Math.random()*30)+'px';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),6000)
+}
+}
 function openPage(id){
 home.style.display='none';
 document.querySelectorAll('.page').forEach(p=>p.style.display='none');
@@ -221,10 +248,10 @@ let p=Math.round([...a].filter(x=>x.innerText=='⭐').length/a.length*100);
 progress.style.width=p+'%';
 progress.innerText=p+'%'
 }
-let notices=['⚓ অরণ্যক - ০১','🩺 NMC 1st Batch Note','🔥 Ajke pora sesh korte hobe!'];
+let notices=['🎉 Happy New Year 2027 🎉','⚓ অরণ্যক - ০১','🩺 NMC 1st Batch Note','🔥 Ajke pora sesh korte hobe!'];
 let ni=0;
-setInterval(()=>document.querySelector('.notice').innerText=notices[ni++%3],2500);
-let em=['⚓','🩺','🧪','🫀','🦴','📚','🔥','⭐'];
+setInterval(()=>document.querySelector('.notice').innerText=notices[ni++%4],2500);
+let em=['🎉','🎆','⚓','🩺','🧪','🫀','🦴','📚','🔥','⭐'];
 setInterval(()=>{
 let e=document.createElement('div');
 e.className='floatEmoji';
